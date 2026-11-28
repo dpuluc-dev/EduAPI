@@ -13,9 +13,9 @@ exports.create = (req, res) => {
         res.status(400).send({
             message: "El contenido no puede estar vacio!"
         }); 
+         
         return; 
     }
-} 
 
 // Aqui creamos un usuario, pero para eso, primero guardo los datos en una variable y 
 // luego esa variabla la mando como parametro!
@@ -42,22 +42,40 @@ Usuario.create(usuario)
     message: 
        err.message || "Se produjo un error al crear al usuario!"
     });
- });
+ }); 
+}; // Correcion de la llave, abarca todo el create! desde que el nombre no puede estar vacio, 
+   // lee todos los atributos del objeto, y al final lo crea!
 
-// Recuperar todos los usuarios de la base de datos
-exports.fillAll = (req, res) => {
-const nombre_usuario = req.body.nombre_usuario; 
-let condition = nombre_usuario ? { nombre_usuario: { [Op.iLike]: '%${nombre_usuario}' } } : null;
-Usuario.finAll({where: condition})
+// Recuperar todos los usuarios de la base de datos 
+// Correciones: Correccion fillAll a FindAll y % en el ultimos despues de Op.iLike
+exports.findAll = (req, res) => {
+const nombre_usuario = req.query.nombre_usuario; 
+let condition = nombre_usuario ? { nombre_usuario: { [Op.iLike]: `%${nombre_usuario}%` } } : null;
+Usuario.findAll({where: condition})
 .then(data =>{
 res.send(data)
 })
-.catch(err => {
-res.status(500).send({
-  message: "Error al recuperar usuario con id = "+ id
-        }); 
+.catch(err => { 
+    // Correcion: esta exprecion de finaAll no lleva + id!
+res.status(500).send({ message: "Error al recuperar usuarios!"}); 
     });
 }; 
+
+// Obtener a un solo usuario por su id
+// Correcion: finOne a findOne
+exports.findOne = (req, res) =>{
+    const id = req.params.id;  
+    // Correccion: finByPk a findByPk
+    Usuario.findByPk(id)
+    .then(data => {
+        res.send(data)
+    }) 
+    .catch(err => {
+        res.status(500).send({
+            message: "Error al encontrar al usuario con id = "+id
+        });
+    }); 
+};
 
 // Actualizar un usuario mediante el id
 exports.update = (req, res) =>{ 
@@ -65,8 +83,9 @@ exports.update = (req, res) =>{
     const id = req.params.id;  
     Usuario.update(req.body, {
         where: {id: id}
-    }) 
-    .the(num =>{
+    })  
+    // Correcion: the a then
+    .then(num =>{
        if(num == 1){
         res.send({message: "El Usurio se actualizo correctamente!"});
        }else{
@@ -77,4 +96,47 @@ exports.update = (req, res) =>{
         res.status(500).send({message: "Error al actuazalizar usuario con id = " + id });
     }); 
 }; 
+
+// Eliminar un usuario con el id especifico de la solicitud
+exports.delete = (req, res) => {
+    const id = req.params.id
+    // utilizamos el metodo destroy para eliminar el objeto que mandamos la condicion where id = parametro
+    Usuario.destroy({where: {id: id}}) 
+    .then(num =>{
+        if(num == 1){ 
+            // Correcion: messaege a message
+            res.send({message: "Usuario eliminado correctamente!"});
+        }else{
+            res.send({message: "Error al eliminar al usuario!"});
+        }
+    }) 
+    .catch(err => {
+        res.status(500).send({message: "Hubo problemas al eliminar al usuario con id = " + id });
+    });
+};  
+
+// Eliminar todos los usuarios de la base de datos
+// Renombramos delete a deleteAll
+exports.deleteAll = (req, res) => {
+    Usuario.destroy({where: {}, truncate: false})
+    .then(nums =>{
+        res.send({message: `${nums} Usuarios eliminados correctamente!`});
+    }) 
+    .catch(err => {
+        res.status(500).send({message: err.message || 'Hubo un problema al eliminar los usuarios!'});
+    });
+}; 
+
+// Encotrar todos los usuarios activos conforme su status
+exports.findAllStatus = (req, res) =>{
+    // Correcion: finAll a findAll
+    Usuario.findAll({where: {status: true}}) 
+    // Correcion: the a then
+    .then(data => {
+        res.send(data);
+    }) 
+    .catch(err =>{
+        res.status(500).send({message: err.message || 'Error al encontrar todos los usuarios activos!'});
+    });
+};
 

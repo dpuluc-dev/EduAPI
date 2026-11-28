@@ -6,6 +6,13 @@ const Sequelize = require("sequelize");
 const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, {
     host: dbConfig.HOST, // Direccion del servidor (host) de la base de datos
     dialect: dbConfig.dialect, // el tipo de base de datos en este caso Postgres
+    // Configuraciones específicas del dialecto (PostgreSQL), incluyendo la conexión segura SSL
+    dialectOptions: {
+    ssl: {
+      require: true,              // Indica que la conexión debe usar SSL obligatoriamente
+      rejectUnauthorized: false   // Acepta certificados autofirmados o no verificados (útil en entornos no productivos)
+    }
+    },
     //Configuracion de 'pool'  para optimizar el rendimiento
     pool: {
         max: dbConfig.pool.max,
@@ -22,7 +29,8 @@ db.Sequelize = Sequelize;
 db.sequelize = sequelize;
 // Importamos el modelo del usuario desde la carpeta 'models' y lo registramos en el objeto 'db'
 // Le pasamos la instancia de conexion 'sequelize' como argumentos
-db.usuarios = require("./usuario.models.js")(Sequelize, sequelize);
+// Primero la minuscula y luego la mayuscula
+db.usuarios = require("./usuario.models.js")(sequelize, Sequelize);
 // Exportamos el objeto 'db' para que cualquier modulos lo pueda utilizar
 module.exports = db;
 
