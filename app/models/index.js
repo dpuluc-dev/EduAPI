@@ -31,7 +31,12 @@ db.sequelize = sequelize;
 // Le pasamos la instancia de conexion 'sequelize' como argumentos
 // Primero la minuscula y luego la mayuscula
 db.usuarios = require("./usuario.models.js")(sequelize, Sequelize);
+db.productos = require("./producto.models.js")(sequelize, Sequelize); 
+db.inventarios = require("./inventario.models.js")(sequelize, Sequelize);
 // Exportamos el objeto 'db' para que cualquier modulos lo pueda utilizar
 module.exports = db;
 
 // Como dato adicional el index es el unico archivo en donde podemos realizar la relaciones de llaves foraneas
+
+db.productos.hasMany(db.inventarios, {foreignKey: "idProducto"}); 
+db.inventarios.belongsTo(db.productos, {foreignKey: "idProducto"});

@@ -30,7 +30,9 @@ app.get("/", (req, res) => {
 });
 
 
-require("./app/routes/usuario.routes")(app);
+require("./app/routes/usuario.routes.js")(app);
+require("./app/routes/producto.routes.js")(app); 
+
 // set port, listen for requests
 const PORT = process.env.PORT || 8081;
 app.listen(PORT, () => {

@@ -29,7 +29,7 @@ const usuario = {
     fecha_ingreso: req.body.fecha_ingreso, 
     // Utilizando ? nos va ayudar a indicar que parametro puede ser opcional dado que si no viene
     // le podemos asignar un valor defaul
-    status: req.body.status ? req.body.status : false
+    status: req.body.status ? req.body.status : true
 }; 
 
 // Guardar un nuevo usuario en la base de datos
@@ -81,11 +81,9 @@ exports.findOne = (req, res) =>{
 exports.update = (req, res) =>{ 
     // Buscamos primero por su id
     const id = req.params.id;  
-    Usuario.update(req.body, {
-        where: {id: id}
-    })  
+    Usuario.update(req.body,{where: {id: id}})  
     // Correcion: the a then
-    .then(num =>{
+    .then(num => {
        if(num == 1){
         res.send({message: "El Usurio se actualizo correctamente!"});
        }else{
