@@ -15,7 +15,7 @@ module.exports = {
     HOST: "ep-rapid-tooth-bd6dhca9-pooler.c-8.us-east-2.aws.neon.tech",
     USER: "neondb_owner",
     DB: "neondb",
-    PASSWORD: "npg_6zMrSC8ZkFeP",
+    PASSWORD: "npg_FRlNnUxg6O7a",
     dialect: "postgres",
     pool: {
         max: 5,
