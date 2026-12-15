@@ -47,4 +47,3 @@ const env = await Inventario.findByPk(id ,{
         throw new ServiceError("La cantidad debe ser mayor a 0", 400);
     } 
 }
-

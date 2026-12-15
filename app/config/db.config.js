@@ -12,6 +12,23 @@ npm install express sequelize pg pg-hstore cors --save
 para que cualquier modulo que lo necesite aqui esta! */
 
 module.exports = {
+    HOST: "localhost",
+    USER: "mysql",
+    PASSWORD: "1234",
+    DB: "SalesInventoryManagement",
+    PORT: 1433,
+    dialect: "mssql",
+    pool: {
+        max: 5,
+        min: 0,
+        acquire: 30000,
+        idle: 10000
+    }
+};
+ 
+/*
+
+module.exports = {
     HOST: "ep-rapid-tooth-bd6dhca9-pooler.c-8.us-east-2.aws.neon.tech",
     USER: "neondb_owner",
     DB: "neondb",
@@ -25,3 +42,4 @@ module.exports = {
     }
 };
 
+*/
