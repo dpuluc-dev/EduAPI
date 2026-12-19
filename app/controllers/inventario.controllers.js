@@ -34,11 +34,10 @@ Inventario.create(inventario)
 };
 // Buscamos los productos en el inventario! GET
 exports.findAll = (req, res) => {
-    Inventario.findAll({
-        include:({model: Producto})
+    Inventario.findAll({include:({model: Producto})
     })
     .then(data => {
-        res.send(data);
+        res.send(data)
     }) 
     .catch(err => {
         res.status(500).send({

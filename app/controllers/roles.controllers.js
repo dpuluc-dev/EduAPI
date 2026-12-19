@@ -54,7 +54,9 @@ exports.findOne = (req, res) => {
 exports.findAll = (req, res) => {
     const nombre =  req.query.nombre
     let condicion = {status : true}
-    if(nombre){condicion.nombre = {[Op.iLike] : `%${nombre}%`}}
+    if(nombre){
+        condicion.nombre = {[Op.iLike] : `%${nombre}%`} 
+    }
     Rol.findAll({where : condicion})
     .then(data => { res.json(data)}) 
     .catch(err => {res.status(500).json({ msg: err.msg || "Hubo un problema con el servidor!"}); 

@@ -34,7 +34,8 @@ db.sequelize = sequelize;
 db.usuarios = require("./usuario.models.js")(sequelize, Sequelize);
 db.productos = require("./producto.models.js")(sequelize, Sequelize); 
 db.inventarios = require("./inventario.models.js")(sequelize, Sequelize); 
-db.roles = require("./roles.models.js")(sequelize, Sequelize);
+db.roles = require("./roles.models.js")(sequelize, Sequelize); 
+db.clientes = require("./cliente.models.js")(sequelize, Sequelize);
 // Exportamos el objeto 'db' para que cualquier modulos lo pueda utilizar
 module.exports = db;
 

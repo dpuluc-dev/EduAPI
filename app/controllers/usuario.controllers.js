@@ -2,6 +2,7 @@
 const db = require("../models/");
 // Es este caso nos iremos al modelo del usuario
 const Usuario = db.usuarios;
+const Rol = db.roles; 
 // El Op es como un "catálogo" de operadores (comparación y lógicos) pero para usar dentro de las consultas a la base de datos.
 const Op = db.Sequelize.Op;
 
@@ -19,7 +20,8 @@ exports.create = (req, res) => {
 
 // Aqui creamos un usuario, pero para eso, primero guardo los datos en una variable y 
 // luego esa variabla la mando como parametro!
-const usuario = {
+const usuario = { 
+    idRol : req.body.idRol,
     nombre_completo: req.body.nombre_completo,
     nombre_usuario: req.body.nombre_usuario, 
     password_hash: req.body.password_hash, 
@@ -49,9 +51,7 @@ Usuario.create(usuario)
 // Recuperar todos los usuarios de la base de datos 
 // Correciones: Correccion fillAll a FindAll y % en el ultimos despues de Op.iLike
 exports.findAll = (req, res) => {
-const nombre_usuario = req.query.nombre_usuario; 
-let condition = nombre_usuario ? { nombre_usuario: { [Op.iLike]: `%${nombre_usuario}%` } } : null;
-Usuario.findAll({where: condition})
+Usuario.findAll({include : {model: Rol}})
 .then(data =>{
 res.send(data)
 })

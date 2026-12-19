@@ -4,14 +4,8 @@
 const db = require("../models/"); 
 // y nos dirijimos a los modelo exactos que queremos usar
 const Inventario = db.inventarios; 
-const Producto = db.productos;
 
-// Creamos una clase que hereda (extends) de Error, que ya viene en JavaScript.
-// Es un Error normal, pero con un dato extra: el código HTTP (status).
-// El constructor recibe el mensaje y el status (por defecto 500).
-// super(message) llama al constructor de la clase padre (Error)
-// para que guarde el mensaje.
-// this.status guarda el código HTTP en este objeto.
+
 class ServiceError extends Error {
     constructor(message, status = 500){
         super(message)
@@ -19,12 +13,6 @@ class ServiceError extends Error {
     }
 }  
 
-// 'exports.deconstarStock' para que el controlador lo use
-// async: esta funcion espera cosas lentas de la base de datos 
-// la cantidad ingresada debe ser entero y la cantidad debe ser mayo o igual a 1
-// transaccion es abre un 'todo o nada', 
-// await "quédate esperando aquí hasta que vuelva
-// version 2
 exports.descontarStock = async (id, cantidad) => { 
 if(Number.isInteger(cantidad) && cantidad >= 1){ 
 return db.sequelize.transaction(async (t) => {

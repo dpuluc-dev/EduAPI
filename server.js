@@ -34,6 +34,7 @@ require("./app/routes/usuario.routes.js")(app);
 require("./app/routes/producto.routes.js")(app); 
 require("./app/routes/inventario.routes.js")(app);
 require("./app/routes/rol.routes.js")(app);
+require("./app/routes/cliente.routes.js")(app);
 
 // set port, listen for requests
 const PORT = process.env.PORT || 8081;
