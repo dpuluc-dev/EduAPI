@@ -36,6 +36,7 @@ db.productos = require("./producto.models.js")(sequelize, Sequelize);
 db.inventarios = require("./inventario.models.js")(sequelize, Sequelize); 
 db.roles = require("./roles.models.js")(sequelize, Sequelize); 
 db.clientes = require("./cliente.models.js")(sequelize, Sequelize);
+db.ventas = require("./venta.models.js")(sequelize, Sequelize);
 // Exportamos el objeto 'db' para que cualquier modulos lo pueda utilizar
 module.exports = db;
 
@@ -46,4 +47,12 @@ db.inventarios.belongsTo(db.productos, {foreignKey: "idProducto"});
 
 db.roles.hasMany(db.usuarios, {foreignKey: "idRol"}); 
 db.usuarios.belongsTo(db.roles, {foreignKey: "idRol"}); 
+
+
+// Relaciones de tres llaves foraneas! (Ventas, Usuario, Cliente)
+// un usuario puede tener muchas ventas y una venta pertenece al usuario!
+db.usuarios.hasMany(db.ventas, {foreignKey: "idUsuario"}); 
+db.ventas.belongsTo(db.usuarios, {foreignKey: "idUsuario"});   
+db.clientes.hasMany(db.ventas, {foreignKey: "idCliente"}); 
+db.ventas.belongsTo(db.clientes, {foreignKey: "idCliente"}); 
 

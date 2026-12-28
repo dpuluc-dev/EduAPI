@@ -72,7 +72,7 @@ exports.findOne = (req, res) =>{
     }) 
     .catch(err => {
         res.status(500).send({
-            message: "Error al encontrar al usuario con id = "+id
+            message: "Error al encontrar al usuario con id = " + id
         });
     }); 
 };
